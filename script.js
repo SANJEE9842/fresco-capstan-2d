@@ -242,3 +242,212 @@ const FOREMAN_QUIPS = {
     "Careful! That current pulls harder than my Nonna!"
   ]
 };
+      sparkFault: [
+        "MAMA MIA!! Two matching stones kissed on the rail!",
+        "ZAP!! My eyebrows are medium-rare now! Watch the colors!",
+        "By Brunelleschi’s bald head! Keep identical charges apart!"
+      ],
+      hardened: [
+        "BONK! That plaster is harder than stale biscotti! Splash some water!",
+        "It's frozen solid! Grab the Wet Lime Splash [W] bucket!",
+        "No budging that stone! Needs a refreshing lime shower!"
+      ],
+      waterSplash: [
+        "Splish-splash! That capstan is fresher than morning ricotta!",
+        "Ooh, refreshing! Spin it before the Tuscan sun bakes it!",
+        "Hydrated and ready to crank!"
+      ]
+    };
+
+    function pickQuip(category) {
+      const list = FOREMAN_QUIPS[category] || ["Crank away, artisan!"];
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    // Vibrant Mosaic Charges: Coral (+), Ultramarine (-), Emerald (~), Neutral (·)
+    const CHARGE_META = {
+      T: { label: 'Coral (+)',       symbol: '+', color: '#f94144', border: '#ffe5e5' },
+      L: { label: 'Ultramarine (−)', symbol: '−', color: '#2563eb', border: '#dbeafe' },
+      O: { label: 'Emerald (~)',     symbol: '~', color: '#10b981', border: '#d1fae5' },
+      N: { label: 'Travertine (·)',  symbol: '·', color: '#94a3b8', border: '#f8fafc' }
+    };
+
+    // =========================================================================
+    // 3. ALL 10 PROGRESSIVE PHASES
+    // =========================================================================
+    const PHASES = [
+      {
+        id: 1,
+        title: "The Baptistery Pilings",
+        subtitle: "Warm-up cranks! Don't let two matching stones touch the wooden rail.",
+        difficulty: "Apprentice",
+        targetDistance: 100,
+        haulPerTurn: 20,
+        cureDuration: 42,
+        waterCharges: 3,
+        currentBase: 0.4,
+        currentAmp: 0.3,
+        currentPeriod: 12,
+        parMoves: 6,
+        capstans: [
+          { id: 0, x: 0.35, y: 0.41, nodes: ['T', 'L', 'N', 'O'], initialMoisture: 1.0 },
+          { id: 1, x: 0.65, y: 0.41, nodes: ['N', 'O', 'T', 'L'], initialMoisture: 0.9 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }
+        ]
+      },
+      {
+        id: 2,
+        title: "Arno Gelato Lockworks",
+        subtitle: "Afternoon sun dries the plaster faster—keep your lime bucket handy!",
+        difficulty: "Apprentice",
+        targetDistance: 100,
+        haulPerTurn: 16,
+        cureDuration: 28,
+        waterCharges: 3,
+        currentBase: 0.6,
+        currentAmp: 0.45,
+        currentPeriod: 10,
+        parMoves: 7,
+        capstans: [
+          { id: 0, x: 0.28, y: 0.45, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.95 },
+          { id: 1, x: 0.50, y: 0.31, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.72 },
+          { id: 2, x: 0.72, y: 0.45, nodes: ['L', 'N', 'T', 'O'], initialMoisture: 0.85 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 },
+          { a: 1, sideA: 1, b: 2, sideB: 3 }
+        ]
+      },
+      {
+        id: 3,
+        title: "Triangle of Terracotta",
+        subtitle: "Three interconnected wheels in a spicy geometric triangle!",
+        difficulty: "Journeyman",
+        targetDistance: 100,
+        haulPerTurn: 15,
+        cureDuration: 25,
+        waterCharges: 3,
+        currentBase: 0.75,
+        currentAmp: 0.5,
+        currentPeriod: 9,
+        parMoves: 8,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.24, nodes: ['T', 'L', 'O', 'T'], initialMoisture: 0.85 },
+          { id: 1, x: 0.32, y: 0.49, nodes: ['L', 'O', 'T', 'L'], initialMoisture: 0.65 },
+          { id: 2, x: 0.68, y: 0.49, nodes: ['O', 'T', 'L', 'O'], initialMoisture: 0.90 }
+        ],
+        rails: [
+          { a: 0, sideA: 2, b: 1, sideB: 0 },
+          { a: 0, sideA: 1, b: 2, sideB: 0 },
+          { a: 1, sideA: 1, b: 2, sideB: 3 }
+        ]
+      },
+      {
+        id: 4,
+        title: "Ponte Vecchio Under-Rigging",
+        subtitle: "Four-wheel bridge frame above playful river rapids.",
+        difficulty: "Journeyman",
+        targetDistance: 100,
+        haulPerTurn: 13,
+        cureDuration: 24,
+        waterCharges: 3,
+        currentBase: 0.9,
+        currentAmp: 0.65,
+        currentPeriod: 8.5,
+        parMoves: 9,
+        capstans: [
+          { id: 0, x: 0.24, y: 0.35, nodes: ['T', 'L', 'O', 'L'], initialMoisture: 0.90 },
+          { id: 1, x: 0.44, y: 0.25, nodes: ['O', 'T', 'L', 'T'], initialMoisture: 0.60 },
+          { id: 2, x: 0.56, y: 0.49, nodes: ['L', 'O', 'T', 'O'], initialMoisture: 0.80 },
+          { id: 3, x: 0.76, y: 0.35, nodes: ['T', 'O', 'L', 'N'], initialMoisture: 0.75 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 },
+          { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 1, b: 3, sideB: 3 },
+          { a: 0, sideA: 2, b: 2, sideB: 3 }
+        ]
+      },
+      {
+        id: 5,
+        title: "Gilded Drum Scaffolding",
+        subtitle: "Pro tip: Right-click (or press [R]) to spin counter-clockwise!",
+        difficulty: "Artisan",
+        targetDistance: 100,
+        haulPerTurn: 12,
+        cureDuration: 22,
+        waterCharges: 3,
+        currentBase: 1.05,
+        currentAmp: 0.7,
+        currentPeriod: 8,
+        parMoves: 10,
+        capstans: [
+          { id: 0, x: 0.34, y: 0.25, nodes: ['T', 'L', 'T', 'O'], initialMoisture: 0.85 },
+          { id: 1, x: 0.66, y: 0.25, nodes: ['L', 'O', 'L', 'T'], initialMoisture: 0.55 },
+          { id: 2, x: 0.34, y: 0.51, nodes: ['O', 'T', 'L', 'T'], initialMoisture: 0.70 },
+          { id: 3, x: 0.66, y: 0.51, nodes: ['T', 'L', 'O', 'L'], initialMoisture: 0.95 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 },
+          { a: 0, sideA: 2, b: 2, sideB: 0 },
+          { a: 1, sideA: 2, b: 3, sideB: 0 },
+          { a: 2, sideA: 1, b: 3, sideB: 3 }
+        ]
+      },
+      {
+        id: 6,
+        title: "Ultramarine Mosaic Junction",
+        subtitle: "Five wheels dancing above swirling cathedral eddies.",
+        difficulty: "Artisan",
+        targetDistance: 100,
+        haulPerTurn: 11,
+        cureDuration: 21,
+        waterCharges: 3,
+        currentBase: 1.15,
+        currentAmp: 0.8,
+        currentPeriod: 7.5,
+        parMoves: 11,
+        capstans: [
+          { id: 0, x: 0.22, y: 0.39, nodes: ['T', 'L', 'O', 'L'], initialMoisture: 0.90 },
+          { id: 1, x: 0.40, y: 0.23, nodes: ['O', 'T', 'L', 'T'], initialMoisture: 0.55 },
+          { id: 2, x: 0.50, y: 0.43, nodes: ['L', 'O', 'T', 'O'], initialMoisture: 0.75 },
+          { id: 3, x: 0.60, y: 0.23, nodes: ['T', 'L', 'O', 'L'], initialMoisture: 0.60 },
+          { id: 4, x: 0.78, y: 0.39, nodes: ['O', 'T', 'L', 'T'], initialMoisture: 0.85 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 },
+          { a: 0, sideA: 2, b: 2, sideB: 3 },
+          { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 1, b: 4, sideB: 2 },
+          { a: 3, sideA: 1, b: 4, sideB: 3 }
+        ]
+      },
+      {
+        id: 7,
+        title: "The Spring Floodgate",
+        subtitle: "Extra-heavy marble blocks! Time your pulls when the current calms.",
+        difficulty: "Master",
+        targetDistance: 100,
+        haulPerTurn: 10,
+        cureDuration: 20,
+        waterCharges: 3,
+        currentBase: 1.3,
+        currentAmp: 0.95,
+        currentPeriod: 7,
+        parMoves: 12,
+        capstans: [
+          { id: 0, x: 0.25, y: 0.25, nodes: ['T', 'O', 'L', 'O'], initialMoisture: 0.85 },
+          { id: 1, x: 0.50, y: 0.23, nodes: ['L', 'T', 'O', 'T'], initialMoisture: 0.50 },
+          { id: 2, x: 0.75, y: 0.25, nodes: ['O', 'L', 'T', 'L'], initialMoisture: 0.80 },
+          { id: 3, x: 0.36, y: 0.49, nodes: ['L', 'O', 'T', 'O'], initialMoisture: 0.65 },
+          { id: 4, x: 0.64, y: 0.49, nodes: ['T', 'L', 'O', 'L'], initialMoisture: 0.90 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 },
+          { a: 1, sideA: 1, b: 2, sideB: 3 },
+          { a: 0, sideA: 2, b: 3, sideB: 0 },
+          { a: 2, sideA: 2, b: 4, sideB: 0 },
+          { a: 3, sideA: 1, b: 4, sideB: 3 }
+        ]
