@@ -32,7 +32,7 @@ body {
 #brightness-wrapper {
   min-height: 100vh;
   background: radial-gradient(circle at 20% 15%, #ffe169 0%, #ff9f1c 35%, #2563eb 100%);
-  padding: 14px;
+  padding: 58px 14px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -100,7 +100,6 @@ body {
   display: none;
   width: 100%;
   max-width: 1140px;
-  margin-top: 34px;
 }
 
 .screen.active {
@@ -124,7 +123,7 @@ body {
 /* LOGIN SCREEN */
 .login-card {
   max-width: 540px;
-  margin: 20px auto;
+  margin: 0 auto;
   text-align: center;
 }
 
@@ -535,7 +534,7 @@ body {
 .dot.royal { background: var(--royal); }
 .dot.gold { background: var(--gold); }
 
-/* MODAL */
+/* MODAL — FIXED SPECIFICITY SO .hidden ALWAYS HIDES IT */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -547,7 +546,8 @@ body {
 }
 
 .modal-backdrop.hidden {
-  display: none;
+  display: none !important;
+  pointer-events: none;
 }
 
 .modal-card {

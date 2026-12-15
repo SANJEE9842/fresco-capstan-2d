@@ -7,24 +7,24 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="brightness-wrapper">
-    <!-- TOP FLOATING SETTINGS BAR (BRIGHTNESS & SOUND) -->
-    <div class="settings-pill" id="settings-pill">
-      <div class="slider-group" title="Adjust Screen Brightness">
-        <span class="slider-icon">☀️</span>
-        <label for="brightness-slider">Bright</label>
-        <input type="range" id="brightness-slider" min="50" max="140" value="100" />
-        <span id="brightness-val" class="slider-val">100%</span>
-      </div>
-      <div class="pill-divider"></div>
-      <div class="slider-group" title="Adjust Sound Effects Volume">
-        <button id="mute-btn" class="icon-mini-btn" type="button" title="Toggle Mute">🔊</button>
-        <label for="volume-slider">SFX</label>
-        <input type="range" id="volume-slider" min="0" max="100" value="75" />
-        <span id="volume-val" class="slider-val">75%</span>
-      </div>
+  <!-- TOP FLOATING SETTINGS BAR (OUTSIDE BRIGHTNESS FILTER SO FIXED POSITIONING WORKS) -->
+  <div class="settings-pill" id="settings-pill">
+    <div class="slider-group" title="Adjust Screen Brightness">
+      <span class="slider-icon">☀️</span>
+      <label for="brightness-slider">Bright</label>
+      <input type="range" id="brightness-slider" min="50" max="140" value="100" />
+      <span id="brightness-val" class="slider-val">100%</span>
     </div>
+    <div class="pill-divider"></div>
+    <div class="slider-group" title="Adjust Sound Effects Volume">
+      <button id="mute-btn" class="icon-mini-btn" type="button" title="Toggle Mute">🔊</button>
+      <label for="volume-slider">SFX</label>
+      <input type="range" id="volume-slider" min="0" max="100" value="75" />
+      <span id="volume-val" class="slider-val">75%</span>
+    </div>
+  </div>
 
+  <div id="brightness-wrapper">
     <!-- SCREEN 1: GUILD ARTISAN LOGIN -->
     <section id="login-screen" class="screen active">
       <div class="tuscan-card login-card">
@@ -57,11 +57,11 @@
           <div class="input-row">
             <label for="guild-title">Comical Guild Title</label>
             <select id="guild-title">
-              <option value="Apprentice Mud-Mixer">🪣 Apprentice Mud-Mixer</option>
-              <option value="Chief Plaster Slinger">🖌️ Chief Plaster Slinger</option>
-              <option value="Lord of the Wet Lime">💦 Lord of the Wet Lime</option>
-              <option value="Duke of Soggy Frescoes">🦆 Duke of Soggy Frescoes</option>
-              <option value="Grand Capstan Crank-Master">⚙️ Grand Capstan Crank-Master</option>
+              <option value="🪣 Apprentice Mud-Mixer">🪣 Apprentice Mud-Mixer</option>
+              <option value="🖌️ Chief Plaster Slinger">🖌️ Chief Plaster Slinger</option>
+              <option value="💦 Lord of the Wet Lime">💦 Lord of the Wet Lime</option>
+              <option value="🦆 Duke of Soggy Frescoes">🦆 Duke of Soggy Frescoes</option>
+              <option value="⚙️ Grand Capstan Crank-Master">⚙️ Grand Capstan Crank-Master</option>
             </select>
           </div>
 
@@ -176,25 +176,25 @@
         </div>
       </footer>
     </section>
+  </div>
 
-    <!-- MODAL: PHASE VICTORY / DEFEAT -->
-    <div id="result-modal" class="modal-backdrop hidden">
-      <div class="tuscan-card modal-card">
-        <div id="modal-emoji" class="modal-emoji">🎉</div>
-        <h2 id="modal-title">Phase Complete!</h2>
-        <p id="modal-funny-line" class="modal-funny">
-          "Bellissimo! Even the rubber duck on the barge is applauding!"
-        </p>
-        <div id="modal-stars" class="modal-stars">⭐⭐⭐</div>
-        <div class="modal-stats">
-          <div>Score: <strong id="modal-score">1200</strong></div>
-          <div>Integrity Bonus: <strong id="modal-bonus">+300</strong></div>
-        </div>
-        <div class="modal-actions">
-          <button id="modal-retry-btn" class="btn-secondary" type="button">🔄 Replay</button>
-          <button id="modal-ledger-btn" class="btn-secondary" type="button">📜 All Phases</button>
-          <button id="modal-next-btn" class="btn-primary" type="button">Next Phase ➡️</button>
-        </div>
+  <!-- MODAL: PHASE VICTORY / DEFEAT -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="tuscan-card modal-card">
+      <div id="modal-emoji" class="modal-emoji">🎉</div>
+      <h2 id="modal-title">Phase Complete!</h2>
+      <p id="modal-funny-line" class="modal-funny">
+        "Bellissimo! Even the rubber duck on the barge is applauding!"
+      </p>
+      <div id="modal-stars" class="modal-stars">⭐⭐⭐</div>
+      <div class="modal-stats">
+        <div>Score: <strong id="modal-score">1200</strong></div>
+        <div>Integrity Bonus: <strong id="modal-bonus">+300</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-retry-btn" class="btn-secondary" type="button">🔄 Replay</button>
+        <button id="modal-ledger-btn" class="btn-secondary" type="button">📜 All Phases</button>
+        <button id="modal-next-btn" class="btn-primary" type="button">Next Phase ➡️</button>
       </div>
     </div>
   </div>
