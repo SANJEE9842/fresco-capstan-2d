@@ -98,13 +98,15 @@ class TuscanSoundEngine {
 const sfx = new TuscanSoundEngine();
 
 // --- 2. 10 PROGRESSIVE RENAISSANCE PHASES ---
+// Slots: [0: Top, 1: Right, 2: Bottom, 3: Left]
+// 'C' = Coral (+), 'R' = Royal (-), 'G' = Gold (~)
 const PHASES = [
   {
     id: 1,
     name: "The Baptistery Pilings",
     desc: "Warm-up haul! Keep opposite colors facing across the center rail.",
     timeLimit: 90,
-    dryRate: 0.022,
+    dryRate: 0.02,
     waterCharges: 5,
     baseCurrent: 0.35,
     surgeAmp: 0.15,
@@ -119,7 +121,7 @@ const PHASES = [
     name: "Arno River Timber Truss",
     desc: "Three linked capstans! Watch out when river gusts pick up.",
     timeLimit: 95,
-    dryRate: 0.026,
+    dryRate: 0.025,
     waterCharges: 5,
     baseCurrent: 0.42,
     surgeAmp: 0.22,
@@ -138,13 +140,13 @@ const PHASES = [
     name: "Terracotta Lantern Hoist",
     desc: "Triangle scaffold! Two rails meet at the upper apex wheel.",
     timeLimit: 100,
-    dryRate: 0.03,
+    dryRate: 0.028,
     waterCharges: 5,
     baseCurrent: 0.48,
     surgeAmp: 0.25,
     capstans: [
       { id: 0, x: 550, y: 145, slots: ["C", "R", "G", "R"], wet: 1.0 },
-      { id: 1, x: 340, y: 315, slots: ["R", "G", "C", "C"], wet: 1.0 },
+      { id: 1, x: 340, y: 315, slots: ["G", "R", "C", "C"], wet: 1.0 },
       { id: 2, x: 760, y: 315, slots: ["G", "C", "R", "C"], wet: 1.0 }
     ],
     rails: [
@@ -158,14 +160,14 @@ const PHASES = [
     name: "Ponte Vecchio Pulley Span",
     desc: "Hot Tuscan sun dries lime plaster faster—keep your bucket handy!",
     timeLimit: 100,
-    dryRate: 0.036,
+    dryRate: 0.034,
     waterCharges: 6,
     baseCurrent: 0.52,
     surgeAmp: 0.28,
     capstans: [
       { id: 0, x: 310, y: 155, slots: ["C", "R", "G", "R"], wet: 1.0 },
       { id: 1, x: 790, y: 155, slots: ["R", "G", "C", "C"], wet: 1.0 },
-      { id: 2, x: 310, y: 325, slots: ["G", "C", "R", "C"], wet: 1.0 },
+      { id: 2, x: 310, y: 325, slots: ["R", "C", "G", "C"], wet: 1.0 },
       { id: 3, x: 790, y: 325, slots: ["C", "R", "G", "R"], wet: 1.0 }
     ],
     rails: [
@@ -179,7 +181,7 @@ const PHASES = [
     name: "Medici Marble Winch",
     desc: "Full 4-rail square loop! Every rotation affects two neighbors.",
     timeLimit: 105,
-    dryRate: 0.038,
+    dryRate: 0.036,
     waterCharges: 6,
     baseCurrent: 0.56,
     surgeAmp: 0.32,
@@ -187,7 +189,7 @@ const PHASES = [
       { id: 0, x: 340, y: 150, slots: ["C", "C", "R", "G"], wet: 1.0 },
       { id: 1, x: 760, y: 150, slots: ["R", "G", "C", "R"], wet: 1.0 },
       { id: 2, x: 340, y: 325, slots: ["G", "R", "C", "R"], wet: 1.0 },
-      { id: 3, x: 760, y: 325, slots: ["C", "G", "R", "C"], wet: 1.0 }
+      { id: 3, x: 760, y: 325, slots: ["G", "C", "R", "C"], wet: 1.0 }
     ],
     rails: [
       { a: 0, slotA: 1, b: 1, slotB: 3 },
@@ -201,7 +203,7 @@ const PHASES = [
     name: "Brunelleschi Herringbone",
     desc: "Central hub capstan connects to four outer scaffold spokes.",
     timeLimit: 110,
-    dryRate: 0.04,
+    dryRate: 0.038,
     waterCharges: 6,
     baseCurrent: 0.6,
     surgeAmp: 0.34,
@@ -224,7 +226,7 @@ const PHASES = [
     name: "Giotto Belltower Counterweight",
     desc: "Heavy porphyry stone cargo—strong river surges push back hard!",
     timeLimit: 115,
-    dryRate: 0.044,
+    dryRate: 0.042,
     waterCharges: 7,
     baseCurrent: 0.64,
     surgeAmp: 0.38,
@@ -232,7 +234,7 @@ const PHASES = [
       { id: 0, x: 240, y: 165, slots: ["C", "R", "G", "R"], wet: 1.0 },
       { id: 1, x: 550, y: 165, slots: ["R", "G", "C", "C"], wet: 1.0 },
       { id: 2, x: 860, y: 165, slots: ["G", "C", "R", "R"], wet: 1.0 },
-      { id: 3, x: 395, y: 325, slots: ["C", "G", "R", "C"], wet: 1.0 },
+      { id: 3, x: 395, y: 325, slots: ["R", "G", "C", "C"], wet: 1.0 },
       { id: 4, x: 705, y: 325, slots: ["R", "C", "G", "R"], wet: 1.0 }
     ],
     rails: [
@@ -247,14 +249,14 @@ const PHASES = [
     name: "Ochre Dome Ribbing",
     desc: "Fast-curing lime mortar! Re-wet capstans before they hit 0%.",
     timeLimit: 115,
-    dryRate: 0.048,
+    dryRate: 0.046,
     waterCharges: 7,
     baseCurrent: 0.68,
     surgeAmp: 0.4,
     capstans: [
       { id: 0, x: 250, y: 245, slots: ["C", "R", "G", "C"], wet: 1.0 },
       { id: 1, x: 450, y: 145, slots: ["R", "G", "C", "R"], wet: 1.0 },
-      { id: 2, x: 450, y: 345, slots: ["G", "C", "R", "G"], wet: 1.0 },
+      { id: 2, x: 450, y: 345, slots: ["G", "C", "R", "C"], wet: 1.0 },
       { id: 3, x: 650, y: 145, slots: ["C", "R", "G", "C"], wet: 1.0 },
       { id: 4, x: 650, y: 345, slots: ["R", "G", "C", "R"], wet: 1.0 },
       { id: 5, x: 850, y: 245, slots: ["G", "C", "R", "G"], wet: 1.0 }
@@ -273,7 +275,7 @@ const PHASES = [
     name: "Cupola Drum Gantry",
     desc: "6-capstan interlaced truss over roaring floodwaters!",
     timeLimit: 120,
-    dryRate: 0.052,
+    dryRate: 0.05,
     waterCharges: 8,
     baseCurrent: 0.72,
     surgeAmp: 0.42,
@@ -281,9 +283,9 @@ const PHASES = [
       { id: 0, x: 260, y: 150, slots: ["C", "R", "G", "R"], wet: 1.0 },
       { id: 1, x: 550, y: 150, slots: ["R", "G", "C", "C"], wet: 1.0 },
       { id: 2, x: 840, y: 150, slots: ["G", "C", "R", "R"], wet: 1.0 },
-      { id: 3, x: 260, y: 330, slots: ["G", "C", "R", "C"], wet: 1.0 },
-      { id: 4, x: 550, y: 330, slots: ["C", "R", "G", "R"], wet: 1.0 },
-      { id: 5, x: 840, y: 330, slots: ["R", "G", "C", "G"], wet: 1.0 }
+      { id: 3, x: 260, y: 330, slots: ["C", "G", "R", "C"], wet: 1.0 },
+      { id: 4, x: 550, y: 330, slots: ["G", "R", "C", "R"], wet: 1.0 },
+      { id: 5, x: 840, y: 330, slots: ["C", "G", "R", "G"], wet: 1.0 }
     ],
     rails: [
       { a: 0, slotA: 1, b: 1, slotB: 3 },
@@ -300,7 +302,7 @@ const PHASES = [
     name: "Grand Fresco Ascension",
     desc: "The final masterpiece! 7 capstans, rapid plaster cure, and mega barge.",
     timeLimit: 130,
-    dryRate: 0.055,
+    dryRate: 0.052,
     waterCharges: 9,
     baseCurrent: 0.76,
     surgeAmp: 0.45,
@@ -355,11 +357,11 @@ const QUOTES = {
 };
 
 // --- 4. GAME STATE & PERSISTENCE ---
-const STORAGE_KEY = "fresco_capstan_g0968_save_v3";
+const STORAGE_KEY = "fresco_capstan_g0968_save_v4";
 
 let saveState = {
   artisanName: "",
-  guildTitle: "Apprentice Mud-Mixer",
+  guildTitle: "🪣 Apprentice Mud-Mixer",
   unlockedPhase: 1,
   stars: {},
   scores: {}
@@ -372,7 +374,7 @@ function loadSave() {
       saveState = { ...saveState, ...JSON.parse(raw) };
     }
   } catch (_) {
-    // Ignore storage access errors
+    // Ignore storage errors
   }
 }
 
@@ -380,7 +382,7 @@ function writeSave() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saveState));
   } catch (_) {
-    // Ignore storage access errors
+    // Ignore storage errors
   }
 }
 
@@ -631,7 +633,7 @@ function handleCanvasClick(e, dir) {
 
   for (const cap of activeCapstans) {
     const dist = Math.hypot(mx - cap.x, my - cap.y);
-    if (dist <= 62) {
+    if (dist <= 65) {
       if (waterBrushMode && waterCharges > 0) {
         cap.wet = 1.0;
         waterCharges--;
@@ -697,7 +699,7 @@ function updateSimulation(dt) {
 
   for (const cap of activeCapstans) {
     cap.wet = Math.max(0, cap.wet - template.dryRate * dt);
-    cap.visualAngle += (cap.targetAngle - cap.visualAngle) * 0.25;
+    cap.visualAngle += (cap.targetAngle - cap.visualAngle) * 0.28;
     if (cap.shake > 0) cap.shake *= 0.85;
   }
 
@@ -960,7 +962,6 @@ function drawCapstan(cap) {
   ctx.strokeStyle = "#fde68a";
   ctx.stroke();
 
-  // Animated inner spokes showing ratchet turn direction
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(cap.visualAngle);
@@ -1045,5 +1046,8 @@ function drawBarge(x, y) {
 loadSave();
 if (saveState.artisanName) {
   document.getElementById("artisan-name").value = saveState.artisanName;
-  document.getElementById("guild-title").value = saveState.guildTitle;
+  const titleDropdown = document.getElementById("guild-title");
+  if ([...titleDropdown.options].some((opt) => opt.value === saveState.guildTitle)) {
+    titleDropdown.value = saveState.guildTitle;
+  }
 }
