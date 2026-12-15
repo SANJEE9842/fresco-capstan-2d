@@ -3,198 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fresco Capstan [G0968] — Tuscan Scaffold Edition</title>
+  <title>Fresco Capstan [G0968] — Sunlit Tuscan Dome Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- TOP FLOATING SETTINGS BAR (OUTSIDE BRIGHTNESS FILTER SO FIXED POSITIONING WORKS) -->
-  <div class="settings-pill" id="settings-pill">
-    <div class="slider-group" title="Adjust Screen Brightness">
-      <span class="slider-icon">☀️</span>
-      <label for="brightness-slider">Bright</label>
-      <input type="range" id="brightness-slider" min="50" max="140" value="100" />
-      <span id="brightness-val" class="slider-val">100%</span>
-    </div>
-    <div class="pill-divider"></div>
-    <div class="slider-group" title="Adjust Sound Effects Volume">
-      <button id="mute-btn" class="icon-mini-btn" type="button" title="Toggle Mute">🔊</button>
-      <label for="volume-slider">SFX</label>
-      <input type="range" id="volume-slider" min="0" max="100" value="75" />
-      <span id="volume-val" class="slider-val">75%</span>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- ==================== GLOBAL FLOATING BRIGHTNESS & SOUND BAR (ALWAYS ACCESSIBLE) ==================== -->
+  <div class="w-full bg-gradient-to-r from-[#1e1b4b] via-[#1d4ed8] to-[#1e1b4b] border-b-2 border-amber-400 px-3 py-1.5 sm:px-6 text-amber-50 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-playful tracking-wide">
+        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 font-bold">G0968</span>
+        <span class="hidden sm:inline text-amber-200 font-semibold">Sunlit Tuscan Dome Guild</span>
+      </div>
+
+      <!-- Brightness & Sound Volume Controls -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 ml-auto">
+        <!-- Brightness Slider -->
+        <div class="flex items-center gap-1.5 bg-indigo-950/75 px-2.5 py-1 rounded-full border border-amber-400/40" title="Adjust Screen Brightness">
+          <span class="text-sm">☀️</span>
+          <label for="brightnessSlider" class="font-playful font-semibold text-amber-200 hidden md:inline">Brightness</label>
+          <input id="brightnessSlider" type="range" min="50" max="140" value="100" class="guild-slider w-20 sm:w-24" />
+          <span id="brightnessValText" class="font-bold text-amber-300 w-9 text-right">100%</span>
+        </div>
+
+        <!-- Sound Volume Slider + Mute Button -->
+        <div class="flex items-center gap-1.5 bg-indigo-950/75 px-2.5 py-1 rounded-full border border-sky-400/40" title="Adjust Sound Effects Volume">
+          <button id="globalMuteBtn" class="text-sm hover:scale-110 transition-transform cursor-pointer" title="Mute / Unmute">🔊</button>
+          <label for="volumeSlider" class="font-playful font-semibold text-sky-200 hidden md:inline">Sound</label>
+          <input id="volumeSlider" type="range" min="0" max="100" value="75" class="guild-slider w-20 sm:w-24" />
+          <span id="volumeValText" class="font-bold text-sky-300 w-9 text-right">75%</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="brightness-wrapper">
-    <!-- SCREEN 1: GUILD ARTISAN LOGIN -->
-    <section id="login-screen" class="screen active">
-      <div class="tuscan-card login-card">
-        <div class="badge-pill">🏛️ COMMISSION #G0968 • TUSCAN RENAISSANCE EDITION</div>
-        <h1 class="game-title">Fresco Capstan</h1>
-        <p class="subtitle">
-          Crank colorful mosaic capstans, keep wet lime splashin', and haul heavy marble barges past grumpy river currents!
+  <!-- ==================== SCREEN 1: HUMOROUS GUILD ARTISAN LOGIN & 10-PHASE SELECT ==================== -->
+  <div id="loginScreen" class="flex-1 w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-[radial-gradient(circle_at_top,_#2563eb_0%,_#1e1b4b_55%,_#0f0c29_100%)]">
+    <div class="max-w-5xl w-full tuscan-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+
+      <!-- Header Banner -->
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-600/40 text-xs font-playful font-bold uppercase tracking-wider text-amber-950 mb-2">
+          <span>🎨 Renaissance Comedy &amp; Engineering</span>
+          <span>•</span>
+          <span>10 Complete Phases</span>
+        </div>
+        <h1 class="font-renaissance text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-amber-600 to-blue-700 tracking-wide drop-shadow-sm">
+          FRESCO CAPSTAN
+        </h1>
+        <p class="font-playful text-base sm:text-lg text-amber-900 mt-1">
+          “Crank the lime-plaster wheels, haul the marble barges, and whatever you do—don’t let two matching colors kiss on the same rail!”
         </p>
+      </div>
 
-        <div class="mascot-banner">
-          <span class="mascot-avatar">🧔🎨</span>
-          <div class="mascot-text">
-            <strong>Foreman Giovanni says:</strong>
-            <span>"Keep matching mosaic stones apart on the rails, or my eyebrows get singed off again!"</span>
-          </div>
+      <!-- Artisan Sign-In & Humorous Title Selector -->
+      <div class="bg-amber-500/15 border-2 border-amber-500/40 rounded-2xl p-4 sm:p-5 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-5">
+          <label for="artisanNameInput" class="block text-xs font-playful font-bold uppercase tracking-wider text-amber-950 mb-1">
+            Artisan Name on the Guild Payroll
+          </label>
+          <input
+            id="artisanNameInput"
+            type="text"
+            maxlength="22"
+            placeholder="e.g. Leonardo Da Pinchy"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-amber-500/60 text-amber-950 font-playful font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
         </div>
 
-        <form id="login-form" class="login-form">
-          <div class="input-row">
-            <label for="artisan-name">Artisan Name</label>
-            <input
-              type="text"
-              id="artisan-name"
-              placeholder="e.g. Leonardo da Sloppy"
-              maxlength="22"
-              required
-            />
-          </div>
+        <div class="lg:col-span-4">
+          <label for="artisanRankSelect" class="block text-xs font-playful font-bold uppercase tracking-wider text-amber-950 mb-1">
+            Official Guild Title
+          </label>
+          <select id="artisanRankSelect" class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-amber-500/60 text-amber-950 font-playful font-semibold focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer">
+            <option value="Apprentice Mud-Mixer">🪣 Apprentice Mud-Mixer</option>
+            <option value="Chief Plaster Slinger">🖌️ Chief Plaster Slinger</option>
+            <option value="Lord of the Wet Lime">👑 Lord of the Wet Lime</option>
+            <option value="Grand Capstan Crank-Master">⚙️ Grand Capstan Crank-Master</option>
+            <option value="Duke of Soggy Frescoes">🦆 Duke of Soggy Frescoes</option>
+          </select>
+        </div>
 
-          <div class="input-row">
-            <label for="guild-title">Comical Guild Title</label>
-            <select id="guild-title">
-              <option value="🪣 Apprentice Mud-Mixer">🪣 Apprentice Mud-Mixer</option>
-              <option value="🖌️ Chief Plaster Slinger">🖌️ Chief Plaster Slinger</option>
-              <option value="💦 Lord of the Wet Lime">💦 Lord of the Wet Lime</option>
-              <option value="🦆 Duke of Soggy Frescoes">🦆 Duke of Soggy Frescoes</option>
-              <option value="⚙️ Grand Capstan Crank-Master">⚙️ Grand Capstan Crank-Master</option>
-            </select>
-          </div>
-
-          <button type="submit" class="btn-primary big-btn">
-            🚀 Clock In &amp; Open Phase Ledger
+        <div class="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-2 justify-end">
+          <button id="saveArtisanBtn" class="btn-royal w-full px-4 py-2 rounded-xl font-playful font-bold text-sm cursor-pointer">
+            ✍️ Stamp Guild Badge
           </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: 10-PHASE COMMISSION LEDGER -->
-    <section id="level-screen" class="screen">
-      <div class="tuscan-card ledger-card">
-        <header class="ledger-header">
-          <div>
-            <span class="badge-pill">📜 10-PHASE DOME COMMISSION LEDGER</span>
-            <h2>Welcome, <span id="display-artisan">Artisan</span>!</h2>
-            <p id="display-title" class="title-tag">🪣 Apprentice Mud-Mixer</p>
-          </div>
-          <div class="ledger-stats">
-            <div class="stat-chip">⭐ Stars: <strong id="total-stars">0 / 30</strong></div>
-            <div class="stat-chip">🏆 Score: <strong id="total-score">0</strong></div>
-            <button id="logout-btn" class="btn-secondary" type="button">Switch Artisan</button>
-          </div>
-        </header>
-
-        <div class="rules-strip">
-          <span>🔴 <strong>Coral (+)</strong>, 🔵 <strong>Royal (−)</strong>, 🟡 <strong>Gold (~)</strong></span>
-          <span>⚡ Never let two <strong>same-color nodes</strong> share a wooden rail!</span>
-          <span>💦 Click <strong>Slaked Water [W]</strong> before lime plaster turns to rock!</span>
-        </div>
-
-        <div id="phase-grid" class="phase-grid"></div>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: ACTIVE GAMEPLAY ARENA -->
-    <section id="game-screen" class="screen">
-      <header class="game-hud">
-        <div class="hud-left">
-          <button id="back-ledger-btn" class="btn-secondary" type="button">📜 Phases</button>
-          <div>
-            <div class="phase-label" id="hud-phase-title">Phase 1: The Baptistery Pilings</div>
-            <div class="phase-sub" id="hud-phase-desc">Keep rails balanced &amp; haul the marble barge!</div>
-          </div>
-        </div>
-
-        <div class="hud-meters">
-          <div class="meter-box">
-            <div class="meter-top">
-              <span>⛵ Barge Haul</span>
-              <strong id="haul-pct">0%</strong>
-            </div>
-            <div class="bar-track">
-              <div id="haul-bar" class="bar-fill haul-fill" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="meter-box">
-            <div class="meter-top">
-              <span>🏛️ Scaffold Integrity</span>
-              <strong id="integrity-pct">100%</strong>
-            </div>
-            <div class="bar-track">
-              <div id="integrity-bar" class="bar-fill integrity-fill" style="width: 100%"></div>
-            </div>
-          </div>
-
-          <div class="meter-box river-box">
-            <div class="meter-top">
-              <span>🌊 River Surge</span>
-              <strong id="current-label">Calm</strong>
-            </div>
-            <div class="bar-track">
-              <div id="current-bar" class="bar-fill river-fill" style="width: 30%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hud-right">
-          <div class="timer-pill">⏱️ <span id="hud-timer">01:30</span></div>
-          <div class="score-pill">✨ <span id="hud-score">0</span></div>
-        </div>
-      </header>
-
-      <div class="giovanni-bar">
-        <span class="giovanni-face" id="giovanni-face">😄</span>
-        <div id="giovanni-quote" class="giovanni-quote">
-          "Give those capstans a spin! My cousin Luigi bet three cannoli we'd sink the barge!"
-        </div>
-      </div>
-
-      <div class="canvas-stage">
-        <canvas id="game-canvas" width="1100" height="540"></canvas>
-      </div>
-
-      <footer class="game-footer">
-        <div class="tool-controls">
-          <button id="water-tool-btn" class="btn-water" type="button">
-            💦 Slaked Lime Water [W] (<span id="water-charges">4</span>)
-          </button>
-          <button id="restart-phase-btn" class="btn-secondary" type="button">
-            🔄 Restart Phase [R]
+          <button id="quickGuestBtn" class="btn-sunlit w-full px-4 py-2.5 rounded-xl font-playful font-bold text-sm cursor-pointer">
+            🚀 Play Phase 1 Now!
           </button>
         </div>
+      </div>
 
-        <div class="legend-pills">
-          <span class="leg-item"><i class="dot coral"></i> Coral (+)</span>
-          <span class="leg-item"><i class="dot royal"></i> Royal (−)</span>
-          <span class="leg-item"><i class="dot gold"></i> Gold (~)</span>
-          <span class="leg-item">🖱️ Left-Click: CW | Right-Click: CCW</span>
+      <!-- Guild Standing & Phase Header -->
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <h2 class="font-renaissance text-lg sm:text-xl font-extrabold text-amber-950">
+            🏛️ Dome Commissions (10 Phases)
+          </h2>
+          <span id="guildStatsSummary" class="px-3 py-1 rounded-full bg-blue-700 text-amber-200 font-playful font-bold text-xs shadow">
+            0 / 10 Complete • 0 ★
+          </span>
         </div>
-      </footer>
-    </section>
+
+        <button id="unlockAllDebugBtn" class="text-xs font-playful font-semibold text-blue-700 hover:text-blue-900 underline cursor-pointer">
+          🔓 Unlock All 10 Phases
+        </button>
+      </div>
+
+      <!-- 10 Phases Grid -->
+      <div id="phaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 max-h-[42vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Comical Quick Rules Strip -->
+      <div class="mt-5 pt-4 border-t-2 border-amber-500/30 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-amber-950">
+        <div class="flex items-center gap-2.5 bg-white/80 p-2.5 rounded-xl border border-amber-400">
+          <span class="text-xl">🎡</span>
+          <div><strong>1. Crank Capstans:</strong> Click wheels to spin mosaic nodes &amp; haul the barge past the ducks!</div>
+        </div>
+        <div class="flex items-center gap-2.5 bg-white/80 p-2.5 rounded-xl border border-rose-400">
+          <span class="text-xl">💥</span>
+          <div><strong>2. No Matching Rails:</strong> Never let two <span class="text-red-600 font-bold">+</span>, <span class="text-blue-600 font-bold">−</span>, or <span class="text-emerald-600 font-bold">~</span> nodes share the same rail!</div>
+        </div>
+        <div class="flex items-center gap-2.5 bg-white/80 p-2.5 rounded-xl border border-cyan-400">
+          <span class="text-xl">💦</span>
+          <div><strong>3. Splash Wet Lime:</strong> Plaster dries fast! Use <em>Wet Lime Water</em> before wheels turn to rock.</div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- MODAL: PHASE VICTORY / DEFEAT -->
-  <div id="result-modal" class="modal-backdrop hidden">
-    <div class="tuscan-card modal-card">
-      <div id="modal-emoji" class="modal-emoji">🎉</div>
-      <h2 id="modal-title">Phase Complete!</h2>
-      <p id="modal-funny-line" class="modal-funny">
-        "Bellissimo! Even the rubber duck on the barge is applauding!"
-      </p>
-      <div id="modal-stars" class="modal-stars">⭐⭐⭐</div>
-      <div class="modal-stats">
-        <div>Score: <strong id="modal-score">1200</strong></div>
-        <div>Integrity Bonus: <strong id="modal-bonus">+300</strong></div>
+  <!-- ==================== SCREEN 2: ACTIVE GAMEPLAY WORKSPACE ==================== -->
+  <div id="gameScreen" class="hidden flex-1 w-full flex flex-col bg-[#120f2d] text-amber-50">
+
+    <!-- TOP GAMEPLAY HUD BAR -->
+    <header class="w-full bg-gradient-to-r from-[#1e1b4b] via-[#172554] to-[#1e1b4b] border-b-2 border-amber-400/70 px-3 py-2 sm:px-5 shadow-lg z-10">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+
+        <!-- Left: Back + Artisan Title & Phase -->
+        <div class="flex items-center gap-2.5">
+          <button id="backToGuildBtn" class="btn-royal px-3 py-1.5 rounded-xl font-playful font-bold text-xs sm:text-sm cursor-pointer">
+            ← Guild Hall
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="hudPhaseBadge" class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 font-playful text-xs font-bold">
+                PHASE 1/10
+              </span>
+              <h1 id="hudPhaseTitle" class="font-renaissance font-extrabold text-sm sm:text-lg text-amber-200 truncate max-w-[170px] sm:max-w-xs">
+                The Baptistery Pilings
+              </h1>
+            </div>
+            <div class="text-[11px] text-sky-200 flex items-center gap-2 font-playful">
+              <span id="hudArtisanBadge" class="text-amber-300 font-semibold">🪣 Apprentice Mud-Mixer</span>
+              <span>•</span>
+              <span>Score: <strong id="hudScore" class="text-emerald-300">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Barge Hoist Progress & River Current Meter -->
+        <div class="flex items-center gap-3 sm:gap-4 flex-1 justify-center min-w-[240px]">
+          <div class="w-36 sm:w-48">
+            <div class="flex justify-between text-[11px] font-playful font-bold mb-1">
+              <span class="text-amber-300">⛵ Barge Hoist</span>
+              <span id="hudProgressText" class="text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-3.5 bg-indigo-950 rounded-full overflow-hidden border-2 border-amber-400/60 p-0.5">
+              <div id="hudProgressBar" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-indigo-950/90 border border-cyan-400/50 rounded-xl px-2.5 py-1 flex items-center gap-2">
+            <span class="text-base" id="currentIcon">🌊</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-playful font-bold">Arno River</div>
+              <div id="hudCurrentText" class="text-xs font-playful font-bold text-white">Calm (1.0 kn)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Structural Integrity Hearts & Manual -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-indigo-950/90 border border-rose-400/50 rounded-xl px-2.5 py-1 text-center" title="Scaffold Integrity">
+            <div class="text-[10px] uppercase tracking-wider text-rose-300 font-playful font-bold">Scaffold</div>
+            <div id="hudIntegrityHearts" class="text-xs sm:text-sm tracking-widest text-rose-400 font-bold">♥♥♥♥♥</div>
+          </div>
+
+          <button id="helpModalBtn" class="btn-sunlit px-3 py-1.5 rounded-xl font-playful font-bold text-xs sm:text-sm cursor-pointer">
+            📜 Rules
+          </button>
+        </div>
+
       </div>
-      <div class="modal-actions">
-        <button id="modal-retry-btn" class="btn-secondary" type="button">🔄 Replay</button>
-        <button id="modal-ledger-btn" class="btn-secondary" type="button">📜 All Phases</button>
-        <button id="modal-next-btn" class="btn-primary" type="button">Next Phase ➡️</button>
+    </header>
+
+    <!-- MAIN CANVAS VIEWPORT -->
+    <main class="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+      <div id="canvasContainer" class="w-full max-w-6xl h-[62vh] sm:h-[66vh] relative rounded-2xl gilded-frame bg-[#182c61] shadow-2xl">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Humorous Guild Foreman Speech Bubble Banner -->
+        <div id="foremanBubble" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#fff8eb] border-2 border-amber-500 text-amber-950 text-xs sm:text-sm font-playful font-semibold shadow-2xl opacity-0 transition-opacity duration-300 max-w-[92%]">
+          <span id="foremanAvatar" class="text-xl sm:text-2xl">🧔🏻‍♂️</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-orange-700 font-bold">Foreman Giovanni says:</div>
+            <div id="foremanText">Crank those wheels, bambino!</div>
+          </div>
+        </div>
+
+        <!-- Charge Color Legend Pill -->
+        <div class="pointer-events-none absolute bottom-3 left-3 bg-indigo-950/90 backdrop-blur-sm border border-amber-400/50 rounded-xl px-3 py-1.5 text-[11px] font-playful text-amber-50 hidden sm:flex items-center gap-3 shadow-lg">
+          <span class="font-bold text-amber-300">Mosaic Nodes:</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-[#f94144] border border-white"></span> Coral (+)</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-[#2563eb] border border-white"></span> Ultramarine (−)</span>
+          <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-[#10b981] border border-white"></span> Emerald (~)</span>
+          <span class="text-rose-300 font-bold">⚡ Same colors on 1 rail = KABOOM!</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM ARTISAN CONTROLS BAR -->
+    <footer class="w-full bg-gradient-to-r from-[#1e1b4b] via-[#172554] to-[#1e1b4b] border-t-2 border-amber-400/70 px-3 py-2.5 sm:px-6 z-10">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-4">
+
+        <!-- Ratchet Direction & Wet Lime Water Brush -->
+        <div class="flex items-center gap-2">
+          <button id="toggleDirBtn" class="btn-royal px-3.5 py-2 rounded-xl font-playful font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+            <span id="dirIcon" class="text-base">↻</span>
+            <span>Spin: <strong id="dirLabel" class="text-amber-300">Clockwise</strong></span>
+            <span class="hidden md:inline text-[10px] opacity-80">[R]</span>
+          </button>
+
+          <button id="limeWaterBtn" class="btn-royal px-3.5 py-2 rounded-xl font-playful font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+            <span class="text-base">💦</span>
+            <span>Wet Lime Splash (<strong id="hudWaterCount" class="text-cyan-300">3</strong>)</span>
+            <span class="hidden md:inline text-[10px] opacity-80">[W]</span>
+          </button>
+        </div>
+
+        <!-- Center Status Hint -->
+        <div class="text-xs font-playful text-amber-200 text-center hidden lg:block">
+          Left-click = Spin • Right-click = Reverse Spin • [W] = Splash Wet Lime!
+        </div>
+
+        <!-- Undo & Reset Controls -->
+        <div class="flex items-center gap-2">
+          <button id="undoMoveBtn" class="btn-royal px-3.5 py-2 rounded-xl font-playful font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+            <span>↩</span>
+            <span>Oops! Undo</span>
+          </button>
+          <button id="resetPhaseBtn" class="btn-sunlit px-3.5 py-2 rounded-xl font-playful font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+            <span>↺</span>
+            <span>Restart Phase</span>
+          </button>
+        </div>
+
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: COMICAL ARTISAN MANUAL ==================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-xl w-full tuscan-card rounded-3xl p-6 text-amber-950 relative shadow-2xl">
+      <h2 class="font-renaissance text-2xl font-black text-amber-950 border-b-2 border-amber-500/40 pb-2 mb-4 flex items-center gap-2">
+        <span>📜</span> Foreman Giovanni’s Cheat Sheet
+      </h2>
+
+      <div class="space-y-3 text-sm font-playful text-amber-950">
+        <div class="p-3 rounded-2xl bg-white/85 border border-amber-400">
+          <strong class="text-orange-700 block mb-0.5">1. Haul That Barge to 100%!</strong>
+          Click any <strong>Capstan Wheel</strong> to crank its ratchet 90° and pull our marble-and-gelato cargo barge upriver to the Dome Hoist!
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/85 border border-rose-400">
+          <strong class="text-rose-700 block mb-0.5">2. Forbid Matching Mosaic Colors on Any Rail!</strong>
+          Wheels hold <span class="font-bold text-red-600">Coral (+)</span>, <span class="font-bold text-blue-600">Ultramarine (−)</span>, and <span class="font-bold text-emerald-600">Emerald (~)</span> stones. If two identical colors point onto the <strong>same wooden rail</strong>, they spark like angry espresso machines and crack the scaffold!
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/85 border border-cyan-400">
+          <strong class="text-cyan-800 block mb-0.5">3. Keep the Lime Plaster Soggy!</strong>
+          The outer ring on each wheel shows plaster wetness (<strong>Turquoise → Gold → Solid Rock</strong>). If it turns to rock, click <strong>Wet Lime Splash [W]</strong> and douse the wheel!
+        </div>
+
+        <div class="p-3 rounded-2xl bg-white/85 border border-blue-400">
+          <strong class="text-blue-800 block mb-0.5">4. Outsmart the Arno River Current!</strong>
+          Hauling during <strong>Calm</strong> waters rockets the barge forward; hauling during a <strong>Surge</strong> barely budges it!
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="closeGuideBtn" class="btn-sunlit px-6 py-2.5 rounded-xl font-playful font-bold text-sm cursor-pointer">
+          Got It, Cap’n! 🫡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PHASE VICTORY / FAILURE ==================== -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full tuscan-card rounded-3xl p-6 sm:p-7 text-center text-amber-950 shadow-2xl">
+      <div id="resultIcon" class="text-6xl mb-2">🎉</div>
+      <h2 id="resultTitle" class="font-renaissance text-2xl sm:text-3xl font-black text-amber-950">
+        Magnifico!
+      </h2>
+      <p id="resultSubtitle" class="font-playful text-base text-amber-900 mt-1 mb-4">
+        The barge is docked and the rubber duck salutes you!
+      </p>
+
+      <div id="resultStars" class="text-4xl tracking-widest text-amber-500 drop-shadow mb-4">
+        ★★★
+      </div>
+
+      <div class="bg-white/85 border-2 border-amber-400 rounded-2xl p-3.5 mb-5 text-sm font-playful space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-amber-900">Guild Score:</span>
+          <strong id="resultScore" class="text-blue-700">1,250</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-amber-900">Scaffold Hearts:</span>
+          <strong id="resultIntegrity" class="text-emerald-600">5 / 5</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-amber-900">Cranks Used:</span>
+          <strong id="resultMoves" class="text-amber-950">8</strong>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button id="resultRetryBtn" class="btn-royal px-4 py-2.5 rounded-xl font-playful font-bold text-sm cursor-pointer">
+          ↺ Replay Phase
+        </button>
+        <button id="resultNextBtn" class="btn-sunlit px-5 py-2.5 rounded-xl font-playful font-bold text-sm cursor-pointer">
+          Next Commission →
+        </button>
       </div>
     </div>
   </div>
