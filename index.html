@@ -2239,6 +2239,17 @@
     });
 
     window.addEventListener('resize', resizeCanvas);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+      } else if (!document.getElementById('gameScreen').classList.contains('hidden') && !animFrameId) {
+        lastTimestamp = performance.now();
+        animFrameId = requestAnimationFrame(gameLoop);
+      }
+    });
 
     // =========================================================================
     // 9. UI, BRIGHTNESS/SOUND SLIDERS & FOREMAN SPEECH BUBBLE
