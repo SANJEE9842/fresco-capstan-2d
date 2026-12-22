@@ -2502,6 +2502,23 @@
           returnToLoginScreen();
         }
       });
+
+      document.addEventListener('keydown', (event) => {
+        if (document.getElementById('gameScreen').classList.contains('hidden')) return;
+        if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
+
+        const key = event.key.toLowerCase();
+        if (key === 'w') {
+          event.preventDefault();
+          toggleWaterBrush();
+        } else if (key === 'u') {
+          event.preventDefault();
+          undoLastMove();
+        } else if (key === 'arrowleft' || key === 'arrowright' || key === ' ') {
+          event.preventDefault();
+          toggleRatchetDirection();
+        }
+      });
     });
   </script>
 </body>
