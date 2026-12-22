@@ -207,15 +207,15 @@
         <div class="flex items-center gap-1.5 bg-indigo-950/75 px-2.5 py-1 rounded-full border border-amber-400/40" title="Adjust Screen Brightness">
           <span class="text-sm">☀️</span>
           <label for="brightnessSlider" class="font-playful font-semibold text-amber-200 hidden md:inline">Brightness</label>
-          <input id="brightnessSlider" type="range" min="50" max="140" value="100" class="guild-slider w-20 sm:w-24" />
+          <input id="brightnessSlider" type="range" min="50" max="140" value="100" class="guild-slider w-20 sm:w-24" aria-label="Screen brightness" />
           <span id="brightnessValText" class="font-bold text-amber-300 w-9 text-right">100%</span>
         </div>
 
         <!-- Sound Volume Slider + Mute Button -->
         <div class="flex items-center gap-1.5 bg-indigo-950/75 px-2.5 py-1 rounded-full border border-sky-400/40" title="Adjust Sound Effects Volume">
-          <button id="globalMuteBtn" class="text-sm hover:scale-110 transition-transform cursor-pointer" title="Mute / Unmute">🔊</button>
+          <button id="globalMuteBtn" class="text-sm hover:scale-110 transition-transform cursor-pointer" title="Mute / Unmute" aria-label="Mute sound" aria-pressed="false">🔊</button>
           <label for="volumeSlider" class="font-playful font-semibold text-sky-200 hidden md:inline">Sound</label>
-          <input id="volumeSlider" type="range" min="0" max="100" value="75" class="guild-slider w-20 sm:w-24" />
+          <input id="volumeSlider" type="range" min="0" max="100" value="75" class="guild-slider w-20 sm:w-24" aria-label="Sound effects volume" />
           <span id="volumeValText" class="font-bold text-sky-300 w-9 text-right">75%</span>
         </div>
       </div>
@@ -2469,7 +2469,10 @@
       document.getElementById('globalMuteBtn').addEventListener('click', () => {
         const nextMuted = !sfx.muted;
         sfx.setMuted(nextMuted);
-        document.getElementById('globalMuteBtn').textContent = nextMuted ? '🔇' : '🔊';
+        const muteBtn = document.getElementById('globalMuteBtn');
+        muteBtn.textContent = nextMuted ? '🔇' : '🔊';
+        muteBtn.setAttribute('aria-pressed', String(nextMuted));
+        muteBtn.setAttribute('aria-label', nextMuted ? 'Unmute sound' : 'Mute sound');
         if (!nextMuted) sfx.playVolumePop();
       });
 
