@@ -1488,6 +1488,7 @@
       ctx.fillRect(0, 0, w, h);
 
       drawTuscanDomeBackdrop(w, h);
+      drawAtmosphericEffects(w, h);
 
       // --- 2. SPARKLING TURQUOISE ARNO RIVER ---
       const riverTop = h * 0.72;
@@ -1516,10 +1517,24 @@
       particles.forEach(pt => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = pt.size * 1.8;
         ctx.fillStyle = pt.color;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
         ctx.fill();
+        if (typeof pt.vx === 'number') {
+          const speed = Math.hypot(pt.vx, pt.vy);
+          if (speed > 120) {
+            ctx.strokeStyle = pt.color;
+            ctx.globalAlpha *= 0.45;
+            ctx.lineWidth = Math.max(1, pt.size * 0.45);
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(pt.x - (pt.vx / speed) * pt.size * 3, pt.y - (pt.vy / speed) * pt.size * 3);
+            ctx.stroke();
+          }
+        }
         ctx.restore();
       });
 
@@ -1531,6 +1546,64 @@
         ctx.fillText(fe.emoji, fe.x, fe.y);
         ctx.restore();
       });
+
+      // Soft edge vignette gives the scene a cinematic fresco finish.
+      const vignette = ctx.createRadialGradient(w * 0.5, h * 0.48, Math.min(w, h) * 0.22, w * 0.5, h * 0.48, Math.max(w, h) * 0.68);
+      vignette.addColorStop(0, 'rgba(15, 23, 42, 0)');
+      vignette.addColorStop(0.72, 'rgba(15, 23, 42, 0.03)');
+      vignette.addColorStop(1, 'rgba(15, 23, 42, 0.28)');
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function drawAtmosphericEffects(w, h) {
+      const elapsed = gameState ? gameState.elapsed : performance.now() / 1000;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.translate(w * 0.12, h * 0.14);
+      ctx.rotate(-0.18);
+      const rayCount = 7;
+      for (let i = 0; i < rayCount; i++) {
+        const pulse = 0.025 + Math.sin(elapsed * 0.7 + i * 0.9) * 0.008;
+        ctx.fillStyle = `rgba(254, 240, 138, ${pulse})`;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w * (0.16 + i * 0.055), -h * 0.09);
+        ctx.lineTo(w * (0.24 + i * 0.05), h * 0.62);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 248, 235, 0.15)';
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.25)';
+      ctx.shadowBlur = 14;
+      for (let i = 0; i < 4; i++) {
+        const cloudY = h * (0.09 + i * 0.105);
+        const travel = (elapsed * (3 + i * 0.7) + i * w * 0.31) % (w * 1.35);
+        const cloudX = travel - w * 0.18;
+        ctx.beginPath();
+        ctx.ellipse(cloudX, cloudY, 38 + i * 5, 9 + i * 2, 0, 0, Math.PI * 2);
+        ctx.ellipse(cloudX + 30, cloudY - 5, 28 + i * 4, 12 + i, 0, 0, Math.PI * 2);
+        ctx.ellipse(cloudX - 28, cloudY - 2, 24 + i * 3, 8 + i, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(30, 27, 75, 0.38)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++) {
+        const bx = w * (0.58 + i * 0.07) + Math.sin(elapsed * 0.35 + i) * 8;
+        const by = h * (0.18 + i * 0.035) + Math.cos(elapsed * 0.5 + i) * 3;
+        ctx.beginPath();
+        ctx.arc(bx - 4, by, 5, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.arc(bx + 4, by, 5, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     function drawTuscanDomeBackdrop(w, h) {
