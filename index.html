@@ -1306,7 +1306,11 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          guildProfile = { ...guildProfile, ...JSON.parse(raw) };
+          const savedProfile = JSON.parse(raw);
+          guildProfile = { ...guildProfile, ...savedProfile };
+          guildProfile.brightness = Math.max(50, Math.min(140, Number(guildProfile.brightness) || 100));
+          guildProfile.volume = Math.max(0, Math.min(100, Number(guildProfile.volume) || 75));
+          guildProfile.unlockedPhase = Math.max(1, Math.min(PHASES.length, Number(guildProfile.unlockedPhase) || 1));
         }
       } catch (e) {
         console.warn('Could not load saved guild ledger:', e);
