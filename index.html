@@ -1317,7 +1317,20 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const savedProfile = JSON.parse(raw);
-          guildProfile = { ...guildProfile, ...savedProfile };
+          if (savedProfile && typeof savedProfile === 'object' && !Array.isArray(savedProfile)) {
+            const sanitizeLedgerMap = (map, transform) => {
+              if (!map || typeof map !== 'object' || Array.isArray(map)) return {};
+              return Object.fromEntries(Object.entries(map)
+                .filter(([key, value]) => /^[A-Za-z0-9_-]+$/.test(key) && Number.isFinite(Number(value)))
+                .map(([key, value]) => [key, transform(Number(value))]));
+            };
+            guildProfile = {
+              ...guildProfile,
+              ...savedProfile,
+              stars: sanitizeLedgerMap(savedProfile.stars, value => Math.max(0, Math.min(3, Math.round(value)))),
+              highScores: sanitizeLedgerMap(savedProfile.highScores, value => Math.max(0, value))
+            };
+          }
           guildProfile.brightness = Math.max(50, Math.min(140, Number(guildProfile.brightness) || 100));
           guildProfile.volume = Math.max(0, Math.min(100, Number(guildProfile.volume) || 75));
           guildProfile.unlockedPhase = Math.max(1, Math.min(PHASES.length, Number(guildProfile.unlockedPhase) || 1));
