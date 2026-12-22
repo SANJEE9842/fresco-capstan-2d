@@ -1301,6 +1301,7 @@
       brightness: 100,
       volume: 75
     };
+    let guildLedgerAvailable = true;
 
     function loadGuildProfile() {
       try {
@@ -1313,14 +1314,17 @@
           guildProfile.unlockedPhase = Math.max(1, Math.min(PHASES.length, Number(guildProfile.unlockedPhase) || 1));
         }
       } catch (e) {
+        guildLedgerAvailable = false;
         console.warn('Could not load saved guild ledger:', e);
       }
     }
 
     function saveGuildProfile() {
+      if (!guildLedgerAvailable) return;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(guildProfile));
       } catch (e) {
+        guildLedgerAvailable = false;
         console.warn('Could not save guild ledger:', e);
       }
     }
