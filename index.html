@@ -2425,6 +2425,7 @@
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('resultModal').classList.add('hidden');
       document.getElementById('gameScreen').classList.remove('hidden');
+      document.title = `Phase ${phaseIdx + 1}: ${PHASES[phaseIdx].title} — Fresco Capstan`;
 
       initPhaseState(phaseIdx);
       resizeCanvas();
@@ -2441,6 +2442,7 @@
       document.getElementById('gameScreen').classList.add('hidden');
       document.getElementById('resultModal').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
+      document.title = 'Fresco Capstan [G0968] — Sunlit Tuscan Dome Edition';
       renderPhaseSelectionGrid();
     }
 
