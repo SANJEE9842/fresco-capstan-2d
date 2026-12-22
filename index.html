@@ -394,9 +394,10 @@
     <!-- MAIN CANVAS VIEWPORT -->
     <main class="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden">
       <div id="canvasContainer" class="w-full max-w-6xl h-[62vh] sm:h-[66vh] relative rounded-2xl gilded-frame bg-[#182c61] shadow-2xl">
-        <canvas id="gameCanvas" role="img" aria-label="Fresco Capstan game board">
+        <canvas id="gameCanvas" role="img" aria-label="Fresco Capstan game board" aria-describedby="gameInstructions" tabindex="0">
           Your browser does not support the canvas element required to play Fresco Capstan.
         </canvas>
+        <p id="gameInstructions" class="sr-only">Use left or right arrow keys to spin. Press R to change direction, W to splash wet lime, and U to undo a move.</p>
 
         <!-- Humorous Guild Foreman Speech Bubble Banner -->
         <div id="foremanBubble" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#fff8eb] border-2 border-amber-500 text-amber-950 text-xs sm:text-sm font-playful font-semibold shadow-2xl opacity-0 transition-opacity duration-300 max-w-[92%]" role="status" aria-live="polite">
