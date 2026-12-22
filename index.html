@@ -204,7 +204,7 @@
     </div>
   </div>
 
-  <!-- ==================== SCREEN 1: HUMOROUS GUILD ARTISAN LOGIN & 10-PHASE SELECT ==================== -->
+  <!-- ==================== SCREEN 1: HUMOROUS GUILD ARTISAN LOGIN & 20-PHASE SELECT ==================== -->
   <div id="loginScreen" class="flex-1 w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-[radial-gradient(circle_at_top,_#2563eb_0%,_#1e1b4b_55%,_#0f0c29_100%)]">
     <div class="max-w-5xl w-full tuscan-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
 
@@ -213,7 +213,7 @@
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-600/40 text-xs font-playful font-bold uppercase tracking-wider text-amber-950 mb-2">
           <span>🎨 Renaissance Comedy &amp; Engineering</span>
           <span>•</span>
-          <span>10 Complete Phases</span>
+          <span>20 Complete Phases</span>
         </div>
         <h1 class="font-renaissance text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-amber-600 to-blue-700 tracking-wide drop-shadow-sm">
           FRESCO CAPSTAN
@@ -265,19 +265,19 @@
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <h2 class="font-renaissance text-lg sm:text-xl font-extrabold text-amber-950">
-            🏛️ Dome Commissions (10 Phases)
+            🏛️ Dome Commissions (20 Phases)
           </h2>
           <span id="guildStatsSummary" class="px-3 py-1 rounded-full bg-blue-700 text-amber-200 font-playful font-bold text-xs shadow">
-            0 / 10 Complete • 0 ★
+            0 / 20 Complete • 0 ★
           </span>
         </div>
 
         <button id="unlockAllDebugBtn" class="text-xs font-playful font-semibold text-blue-700 hover:text-blue-900 underline cursor-pointer">
-          🔓 Unlock All 10 Phases
+          🔓 Unlock All 20 Phases
         </button>
       </div>
 
-      <!-- 10 Phases Grid -->
+      <!-- 20 Phases Grid -->
       <div id="phaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 max-h-[42vh] overflow-y-auto pr-1">
         <!-- Populated dynamically via JS -->
       </div>
@@ -315,7 +315,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span id="hudPhaseBadge" class="px-2 py-0.5 rounded-md bg-amber-400 text-amber-950 font-playful text-xs font-bold">
-                PHASE 1/10
+                PHASE 1/20
               </span>
               <h1 id="hudPhaseTitle" class="font-renaissance font-extrabold text-sm sm:text-lg text-amber-200 truncate max-w-[170px] sm:max-w-xs">
                 The Baptistery Pilings
@@ -512,7 +512,7 @@
   <script>
     /**
      * FRESCO CAPSTAN [G0968] — Sunlit Tuscan & Comical Guild Edition
-     * Complete 10-Phase 2D Puzzle Game in Pure HTML5, CSS3 & Vanilla JavaScript
+     * Complete 20-Phase 2D Puzzle Game in Pure HTML5, CSS3 & Vanilla JavaScript
      */
 
     // =========================================================================
@@ -762,7 +762,7 @@
     };
 
     // =========================================================================
-    // 3. ALL 10 PROGRESSIVE PHASES
+    // 3. ALL 20 PROGRESSIVE PHASES
     // =========================================================================
     const PHASES = [
       {
@@ -1037,6 +1037,232 @@
           { a: 2, sideA: 2, b: 6, sideB: 0 },
           { a: 4, sideA: 1, b: 5, sideB: 3 },
           { a: 5, sideA: 1, b: 6, sideB: 3 }
+        ]
+      },
+      {
+        id: 11,
+        title: "Medici Mosaic Ring",
+        subtitle: "A delicate ring of capstans tests every veteran cranker!",
+        difficulty: "Grandmaster",
+        targetDistance: 100, haulPerTurn: 8, cureDuration: 16.5, waterCharges: 3,
+        currentBase: 1.7, currentAmp: 1.25, currentPeriod: 5.6, parMoves: 16,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.18, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.90 },
+          { id: 1, x: 0.72, y: 0.31, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.70 },
+          { id: 2, x: 0.72, y: 0.51, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.55 },
+          { id: 3, x: 0.50, y: 0.58, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.85 },
+          { id: 4, x: 0.28, y: 0.51, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.60 },
+          { id: 5, x: 0.28, y: 0.31, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.75 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 2, b: 3, sideB: 0 }, { a: 3, sideA: 3, b: 4, sideB: 1 },
+          { a: 4, sideA: 0, b: 5, sideB: 2 }, { a: 5, sideA: 1, b: 0, sideB: 3 }
+        ]
+      },
+      {
+        id: 12,
+        title: "Arno Moonlit Lock",
+        subtitle: "Moonlight masks the drying lime—watch the river surge!",
+        difficulty: "Grandmaster",
+        targetDistance: 100, haulPerTurn: 7.8, cureDuration: 16, waterCharges: 3,
+        currentBase: 1.75, currentAmp: 1.35, currentPeriod: 5.4, parMoves: 17,
+        capstans: [
+          { id: 0, x: 0.22, y: 0.25, nodes: ['T', 'O', 'L', 'N'], initialMoisture: 0.90 },
+          { id: 1, x: 0.50, y: 0.22, nodes: ['L', 'T', 'O', 'N'], initialMoisture: 0.65 },
+          { id: 2, x: 0.78, y: 0.25, nodes: ['O', 'L', 'T', 'N'], initialMoisture: 0.80 },
+          { id: 3, x: 0.36, y: 0.49, nodes: ['N', 'O', 'T', 'L'], initialMoisture: 0.55 },
+          { id: 4, x: 0.64, y: 0.49, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.75 },
+          { id: 5, x: 0.50, y: 0.58, nodes: ['L', 'O', 'N', 'T'], initialMoisture: 0.85 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 1, b: 2, sideB: 3 },
+          { a: 0, sideA: 2, b: 3, sideB: 0 }, { a: 2, sideA: 2, b: 4, sideB: 0 },
+          { a: 3, sideA: 1, b: 5, sideB: 3 }, { a: 5, sideA: 1, b: 4, sideB: 3 }
+        ]
+      },
+      {
+        id: 13,
+        title: "The Saffron Spiral",
+        subtitle: "Follow the spiral rails before the saffron plaster hardens.",
+        difficulty: "Grandmaster",
+        targetDistance: 100, haulPerTurn: 7.5, cureDuration: 15.5, waterCharges: 2,
+        currentBase: 1.82, currentAmp: 1.4, currentPeriod: 5.2, parMoves: 18,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.20, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.95 },
+          { id: 1, x: 0.76, y: 0.34, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.68, y: 0.55, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.70 },
+          { id: 3, x: 0.32, y: 0.55, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.85 },
+          { id: 4, x: 0.24, y: 0.34, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.60 },
+          { id: 5, x: 0.50, y: 0.39, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.75 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 3, b: 3, sideB: 1 }, { a: 3, sideA: 3, b: 4, sideB: 1 },
+          { a: 4, sideA: 0, b: 0, sideB: 3 }, { a: 5, sideA: 0, b: 0, sideB: 2 },
+          { a: 5, sideA: 1, b: 2, sideB: 3 }
+        ]
+      },
+      {
+        id: 14,
+        title: "Tuscan Thunderbridge",
+        subtitle: "Thunderous currents shake the scaffold crossing!",
+        difficulty: "Legend",
+        targetDistance: 100, haulPerTurn: 7.2, cureDuration: 15, waterCharges: 2,
+        currentBase: 1.9, currentAmp: 1.45, currentPeriod: 5, parMoves: 19,
+        capstans: [
+          { id: 0, x: 0.18, y: 0.32, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.85 },
+          { id: 1, x: 0.38, y: 0.22, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.65 },
+          { id: 2, x: 0.62, y: 0.22, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.90 },
+          { id: 3, x: 0.82, y: 0.32, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.55 },
+          { id: 4, x: 0.38, y: 0.50, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.75 },
+          { id: 5, x: 0.62, y: 0.50, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.60 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 1, b: 2, sideB: 3 },
+          { a: 2, sideA: 1, b: 3, sideB: 3 }, { a: 0, sideA: 2, b: 4, sideB: 0 },
+          { a: 3, sideA: 2, b: 5, sideB: 0 }, { a: 1, sideA: 2, b: 4, sideB: 0 },
+          { a: 2, sideA: 2, b: 5, sideB: 0 }, { a: 4, sideA: 1, b: 5, sideB: 3 }
+        ]
+      },
+      {
+        id: 15,
+        title: "The Lantern Crown",
+        subtitle: "Seven lantern wheels surround the summit finale.",
+        difficulty: "Legend",
+        targetDistance: 100, haulPerTurn: 7, cureDuration: 14.5, waterCharges: 2,
+        currentBase: 1.95, currentAmp: 1.5, currentPeriod: 4.8, parMoves: 20,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.18, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.90 },
+          { id: 1, x: 0.76, y: 0.28, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.60 },
+          { id: 2, x: 0.78, y: 0.49, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.80 },
+          { id: 3, x: 0.50, y: 0.58, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.55 },
+          { id: 4, x: 0.22, y: 0.49, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.85 },
+          { id: 5, x: 0.24, y: 0.28, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.65 },
+          { id: 6, x: 0.50, y: 0.38, nodes: ['L', 'N', 'T', 'O'], initialMoisture: 0.75 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 2, b: 3, sideB: 0 }, { a: 3, sideA: 3, b: 4, sideB: 1 },
+          { a: 4, sideA: 3, b: 5, sideB: 1 }, { a: 5, sideA: 0, b: 0, sideB: 3 },
+          { a: 6, sideA: 0, b: 0, sideB: 2 }, { a: 6, sideA: 1, b: 2, sideB: 3 }
+        ]
+      },
+      {
+        id: 16,
+        title: "Bell Tower Eddies",
+        subtitle: "Vertical currents pull the bell tower scaffold.",
+        difficulty: "Legend",
+        targetDistance: 100, haulPerTurn: 6.8, cureDuration: 14, waterCharges: 2,
+        currentBase: 2.0, currentAmp: 1.55, currentPeriod: 4.6, parMoves: 21,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.18, nodes: ['T', 'O', 'L', 'N'], initialMoisture: 0.95 },
+          { id: 1, x: 0.50, y: 0.31, nodes: ['L', 'T', 'O', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.50, y: 0.44, nodes: ['O', 'L', 'T', 'N'], initialMoisture: 0.70 },
+          { id: 3, x: 0.50, y: 0.57, nodes: ['N', 'O', 'L', 'T'], initialMoisture: 0.85 },
+          { id: 4, x: 0.26, y: 0.38, nodes: ['T', 'N', 'O', 'L'], initialMoisture: 0.60 },
+          { id: 5, x: 0.74, y: 0.38, nodes: ['L', 'O', 'N', 'T'], initialMoisture: 0.75 }
+        ],
+        rails: [
+          { a: 0, sideA: 2, b: 1, sideB: 0 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 2, b: 3, sideB: 0 }, { a: 4, sideA: 1, b: 1, sideB: 3 },
+          { a: 5, sideA: 3, b: 1, sideB: 1 }, { a: 4, sideA: 2, b: 2, sideB: 3 },
+          { a: 5, sideA: 2, b: 2, sideB: 1 }
+        ]
+      },
+      {
+        id: 17,
+        title: "The Seven Suns",
+        subtitle: "Seven wheels blaze across the dome workshop.",
+        difficulty: "Legend",
+        targetDistance: 100, haulPerTurn: 6.5, cureDuration: 13.5, waterCharges: 2,
+        currentBase: 2.08, currentAmp: 1.6, currentPeriod: 4.4, parMoves: 22,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.18, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.90 },
+          { id: 1, x: 0.76, y: 0.29, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.79, y: 0.50, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.75 },
+          { id: 3, x: 0.50, y: 0.58, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.65 },
+          { id: 4, x: 0.21, y: 0.50, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.85 },
+          { id: 5, x: 0.24, y: 0.29, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.60 },
+          { id: 6, x: 0.50, y: 0.39, nodes: ['L', 'N', 'T', 'O'], initialMoisture: 0.70 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 2, b: 3, sideB: 0 }, { a: 3, sideA: 3, b: 4, sideB: 1 },
+          { a: 4, sideA: 3, b: 5, sideB: 1 }, { a: 5, sideA: 0, b: 0, sideB: 3 },
+          { a: 6, sideA: 0, b: 0, sideB: 2 }, { a: 6, sideA: 1, b: 1, sideB: 2 }
+        ]
+      },
+      {
+        id: 18,
+        title: "Duke's Double Crucible",
+        subtitle: "Twin crucibles demand synchronized legendary cranks.",
+        difficulty: "Supreme",
+        targetDistance: 100, haulPerTurn: 6.2, cureDuration: 13, waterCharges: 2,
+        currentBase: 2.15, currentAmp: 1.65, currentPeriod: 4.2, parMoves: 23,
+        capstans: [
+          { id: 0, x: 0.20, y: 0.25, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.85 },
+          { id: 1, x: 0.40, y: 0.25, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.60, y: 0.25, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.75 },
+          { id: 3, x: 0.80, y: 0.25, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.65 },
+          { id: 4, x: 0.30, y: 0.52, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.90 },
+          { id: 5, x: 0.50, y: 0.52, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.60 },
+          { id: 6, x: 0.70, y: 0.52, nodes: ['L', 'N', 'T', 'O'], initialMoisture: 0.80 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 1, b: 2, sideB: 3 },
+          { a: 2, sideA: 1, b: 3, sideB: 3 }, { a: 0, sideA: 2, b: 4, sideB: 0 },
+          { a: 1, sideA: 2, b: 5, sideB: 0 }, { a: 2, sideA: 2, b: 5, sideB: 0 },
+          { a: 3, sideA: 2, b: 6, sideB: 0 }, { a: 4, sideA: 1, b: 5, sideB: 3 },
+          { a: 5, sideA: 1, b: 6, sideB: 3 }
+        ]
+      },
+      {
+        id: 19,
+        title: "The Impossible Rafters",
+        subtitle: "Only the finest guild masters survive this rafter maze.",
+        difficulty: "Supreme",
+        targetDistance: 100, haulPerTurn: 6, cureDuration: 12.5, waterCharges: 1,
+        currentBase: 2.22, currentAmp: 1.7, currentPeriod: 4, parMoves: 24,
+        capstans: [
+          { id: 0, x: 0.18, y: 0.28, nodes: ['T', 'O', 'L', 'N'], initialMoisture: 0.90 },
+          { id: 1, x: 0.38, y: 0.18, nodes: ['L', 'T', 'O', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.62, y: 0.18, nodes: ['O', 'L', 'T', 'N'], initialMoisture: 0.75 },
+          { id: 3, x: 0.82, y: 0.28, nodes: ['N', 'O', 'L', 'T'], initialMoisture: 0.65 },
+          { id: 4, x: 0.30, y: 0.52, nodes: ['T', 'N', 'O', 'L'], initialMoisture: 0.85 },
+          { id: 5, x: 0.50, y: 0.58, nodes: ['L', 'O', 'N', 'T'], initialMoisture: 0.60 },
+          { id: 6, x: 0.70, y: 0.52, nodes: ['O', 'N', 'T', 'L'], initialMoisture: 0.80 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 1, b: 2, sideB: 3 },
+          { a: 2, sideA: 1, b: 3, sideB: 3 }, { a: 0, sideA: 2, b: 4, sideB: 0 },
+          { a: 4, sideA: 1, b: 5, sideB: 3 }, { a: 5, sideA: 1, b: 6, sideB: 3 },
+          { a: 3, sideA: 2, b: 6, sideB: 0 }, { a: 1, sideA: 2, b: 5, sideB: 0 },
+          { a: 2, sideA: 2, b: 5, sideB: 0 }
+        ]
+      },
+      {
+        id: 20,
+        title: "Supreme Dome Ascension",
+        subtitle: "The ultimate guild challenge: crown the Tuscan dome!",
+        difficulty: "Supreme",
+        targetDistance: 100, haulPerTurn: 5.8, cureDuration: 12, waterCharges: 1,
+        currentBase: 2.3, currentAmp: 1.75, currentPeriod: 3.8, parMoves: 25,
+        capstans: [
+          { id: 0, x: 0.50, y: 0.16, nodes: ['T', 'L', 'O', 'N'], initialMoisture: 0.95 },
+          { id: 1, x: 0.78, y: 0.28, nodes: ['O', 'T', 'L', 'N'], initialMoisture: 0.55 },
+          { id: 2, x: 0.82, y: 0.49, nodes: ['L', 'O', 'T', 'N'], initialMoisture: 0.75 },
+          { id: 3, x: 0.50, y: 0.58, nodes: ['N', 'T', 'O', 'L'], initialMoisture: 0.65 },
+          { id: 4, x: 0.18, y: 0.49, nodes: ['T', 'N', 'L', 'O'], initialMoisture: 0.85 },
+          { id: 5, x: 0.22, y: 0.28, nodes: ['O', 'L', 'N', 'T'], initialMoisture: 0.60 },
+          { id: 6, x: 0.50, y: 0.38, nodes: ['L', 'N', 'T', 'O'], initialMoisture: 0.70 }
+        ],
+        rails: [
+          { a: 0, sideA: 1, b: 1, sideB: 3 }, { a: 1, sideA: 2, b: 2, sideB: 0 },
+          { a: 2, sideA: 2, b: 3, sideB: 0 }, { a: 3, sideA: 3, b: 4, sideB: 1 },
+          { a: 4, sideA: 3, b: 5, sideB: 1 }, { a: 5, sideA: 0, b: 0, sideB: 3 },
+          { a: 6, sideA: 0, b: 0, sideB: 2 }, { a: 6, sideA: 1, b: 2, sideB: 3 },
+          { a: 6, sideA: 3, b: 4, sideB: 0 }
         ]
       }
     ];
@@ -2034,7 +2260,7 @@
       if (!gameState) return;
       const p = gameState.phase;
 
-      document.getElementById('hudPhaseBadge').textContent = `PHASE ${p.id}/10`;
+      document.getElementById('hudPhaseBadge').textContent = `PHASE ${p.id}/${PHASES.length}`;
       document.getElementById('hudPhaseTitle').textContent = p.title;
       document.getElementById('hudArtisanBadge').textContent = `${guildProfile.artisanRank} (${guildProfile.artisanName})`;
       document.getElementById('hudScore').textContent = gameState.score.toLocaleString();
@@ -2146,7 +2372,7 @@
       });
 
       document.getElementById('guildStatsSummary').textContent =
-        `${completedCount} / 10 Complete • ${totalStars} ★`;
+        `${completedCount} / ${PHASES.length} Complete • ${totalStars} ★`;
     }
 
     function startPhase(phaseIdx) {
@@ -2219,7 +2445,7 @@
       document.getElementById('quickGuestBtn').addEventListener('click', () => startPhase(0));
 
       document.getElementById('unlockAllDebugBtn').addEventListener('click', () => {
-        guildProfile.unlockedPhase = 10;
+        guildProfile.unlockedPhase = PHASES.length;
         saveGuildProfile();
         sfx.playVolumePop();
         renderPhaseSelectionGrid();
